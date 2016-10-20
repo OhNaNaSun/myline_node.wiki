@@ -1,7 +1,9 @@
+## 参考
 [expressjs/session使用小记](http://hhxblog.leanote.com/post/expressjs-session%E4%BD%BF%E7%94%A8%E5%B0%8F%E8%AE%B0)
 
-[github](https://github.com/expressjs/session)
+[express-session_github](https://github.com/expressjs/session)
 
+[connect-mongo_github](https://github.com/jdesboeufs/connect-mongo)
 ## options
 
 ### secret
