@@ -1,5 +1,6 @@
 # 一、[Session原理、安全以及最基本的Express和Redis实现](https://segmentfault.com/a/1190000002630691)
-
+## 参考：
+[alsotang的node教程:cookie 和 session](http://wiki.jikexueyuan.com/project/node-lessons/cookie-session.html)
 ## 基础概念
 Session管理是Web Application的基础也是一个老生常谈的话题。为了方便后文的展开，更重要的是确认自己清晰的理解了整个Session管理的概念，我在此还是决定赘述的整个流程。如果你已经对于Session概念非常清晰的话，可以跳过本节不影响对于后文的理解。
 
