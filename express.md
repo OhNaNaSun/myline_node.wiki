@@ -47,4 +47,20 @@ Express 是一个自身功能极简，**完全是由路由和中间件构成一�
     // 加载用于解析 cookie 的中间件
     `app.use(cookieParser());`
 
+
+   >所有路由，添加session
+   ```javascript
+   var session = require('express-session');
+   var MongoStore = require('connect-mongo')(session);
+   app.use(session({                           //**所有路由，添加session**
+    secret:'foo',
+    store: new MongoStore(options)     //session储存在mongo中，通过实例化       一个connect-mongo进行连接。
+   }));
+   ```
+作者：张伟
+链接：https://zhuanlan.zhihu.com/p/21613281
+来源：知乎
+著作权归作者所有。商业转载请联系作者获得授权，非商业转载请注明出处。
+
+
 使用可选则挂载路径，可在应用级别或路由级别装载中间件。另外，你还可以同时装在一系列中间件函数，从而在一个挂载点上创建一个子中间件栈。
