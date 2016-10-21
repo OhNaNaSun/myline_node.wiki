@@ -1,3 +1,4 @@
+[MongoDB的CRUD操作](http://www.cnblogs.com/duke2016/p/5746421.html)
 [阮一峰_MongoDB的应用](http://javascript.ruanyifeng.com/nodejs/mongodb.html)
 >MongoDB是目前最流行的noSQL数据库之一，它是专为Node开发的。
 
