@@ -1,3 +1,4 @@
+启动： ./mongod --dbpath ../blog/
 [MongoDB的CRUD操作](http://www.cnblogs.com/duke2016/p/5746421.html)
 
 [阮一峰_MongoDB的应用](http://javascript.ruanyifeng.com/nodejs/mongodb.html)
