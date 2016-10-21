@@ -57,3 +57,29 @@ https://leanote.com/api/file/getImage?fileId=56c6d555ab64413b3700086b
 ### store
 
 设置一个session store实例，就是设置session的储存方式，默认存于内存之中
+
+## 完整示例
+```javascript
+var express = require('express');
+var session = require('express-session');
+//redis
+var redisStore = require('connect-redis')(session);
+var config = require('./config');
+var app = express();
+app.listen(config.port);
+app.use(session({
+  store: new redisStore(),
+  secret: config.cookieSecret,
+  cookie: {maxAge: 1000 * 60},
+  key: config.cookieName
+}));
+app.get('/', function (req, res) {
+  if (req.session.isVisit) {
+    req.session.isVisit++;
+    res.send('<p>访问量:' + req.session.isVisit + '</p>');
+  } else {
+    req.session.isVisit = 1;
+    res.send('欢迎初次光临');
+  }
+});
+```
