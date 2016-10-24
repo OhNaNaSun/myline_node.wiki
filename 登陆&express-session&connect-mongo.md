@@ -1,6 +1,26 @@
 # 一、[Session原理、安全以及最基本的Express和Redis实现](https://segmentfault.com/a/1190000002630691)
 ## 参考：
 [alsotang的node教程:cookie 和 session](http://wiki.jikexueyuan.com/project/node-lessons/cookie-session.html)
+## 几个问题
+详细：[Node.js：cookie和session在Express中应用](http://kirochen.com/2015/07/09/about-cookie-session/)
+[nodeJS：Express框架中session内存存储](https://segmentfault.com/a/1190000004224029)
+session的认证机制必须依赖cookie，所以还应该同时安装一个cookie-parser，安装方法同上。然后再app.js中导入这两个中间件：
+```javascript
+var cookieParser = require('cookie-parser');
+var session = require('express-session');
+```
+之后定义cookie解析器，注意，该定义必须写在路由分配之前：
+```javascript
+app.use(cookieParser());
+app.use(session({
+  secret: '12345',
+  name: 'name',
+  cookie: {maxAge: 60000},
+  resave: false,
+  saveUninitialized: true,
+}));
+```
+
 ## 基础概念
 Session管理是Web Application的基础也是一个老生常谈的话题。为了方便后文的展开，更重要的是确认自己清晰的理解了整个Session管理的概念，我在此还是决定赘述的整个流程。如果你已经对于Session概念非常清晰的话，可以跳过本节不影响对于后文的理解。
 
@@ -12,6 +32,7 @@ HTTP协议在设计的时候是无状态的。这是一个很关键的概念，�
 服务器端和客户端存储Session ID
 从HTTP Header中提取Session ID
 根据Session ID从服务器端的Hash中获取请求者身份信息
+
 ## 使用Express和Redis对Session管理的实现
 
 express-session
@@ -57,6 +78,13 @@ https://leanote.com/api/file/getImage?fileId=56c6d555ab64413b3700086b
 ### store
 
 设置一个session store实例，就是设置session的储存方式，默认存于内存之中
+
+### resave
+
+即使 session 没有被修改，也保存 session 值，默认为 true。
+是指每次请求都重新设置session cookie，假设你的cookie是6000毫秒过期，每次请求都会再设置6000毫秒。
+### saveUninitialized
+ 是指无论有没有session cookie，每次请求都设置个session cookie ，默认给个标示为 connect.sid。
 
 ## 完整示例
 ```javascript
