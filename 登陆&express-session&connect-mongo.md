@@ -1,6 +1,8 @@
 # 一、[Session原理、安全以及最基本的Express和Redis实现](https://segmentfault.com/a/1190000002630691)
-## 参考：
+## cookie 和 session：
 [alsotang的node教程:cookie 和 session](http://wiki.jikexueyuan.com/project/node-lessons/cookie-session.html)
+>cookie 虽然很方便，但是使用 cookie 有一个很大的弊端，cookie 中的所有数据在客户端就可以被修改，数据非常容易被伪造，那么一些重要的数据就不能存放在 cookie 中了，而且如果 cookie 中数据字段太多会影响传输效率。为了解决这些问题，就产生了 session，session 中的数据是保留在服务器端的。
+session 的运作通过一个 session_id 来进行。**session_id 通常是存放在客户端的 cookie 中**，比如在 express 中，默认是 connect.sid 这个字段，当请求到来时，服务端检查 cookie 中保存的 session_id 并通过这个 session_id 与服务器端的 session data 关联起来，进行数据的保存和修改。
 ## 几个问题
 详细：[Node.js：cookie和session在Express中应用](http://kirochen.com/2015/07/09/about-cookie-session/)
 [nodeJS：Express框架中session内存存储](https://segmentfault.com/a/1190000004224029)
@@ -21,17 +23,17 @@ app.use(session({
 }));
 ```
 
-## 基础概念
-Session管理是Web Application的基础也是一个老生常谈的话题。为了方便后文的展开，更重要的是确认自己清晰的理解了整个Session管理的概念，我在此还是决定赘述的整个流程。如果你已经对于Session概念非常清晰的话，可以跳过本节不影响对于后文的理解。
+## Session基础概念
+Session管理是Web Application的基础也是一个老生常谈的话题。
 
 HTTP协议在设计的时候是无状态的。这是一个很关键的概念，意味着服务器在处理请求的时候，并不关注这个请求是谁发来的。这对于以提供内容为核心的Web1.0，例如门户网站，非常适合。然而对于以应用服务为核心的Web 2.0而言，服务器端必须有能力从请求中提取出请求者的身份信息，以在请求者不用反复输入身份的情况下，提供连续的服务。
 
 实现请求身份验证的方式很多，其中一种广泛接受的方式是使用服务器端产生的Session ID结合浏览器的Cookie实现对Session的管理，一般来说包括以下4个步骤：
 
-服务器端的产生Session ID
-服务器端和客户端存储Session ID
-从HTTP Header中提取Session ID
-根据Session ID从服务器端的Hash中获取请求者身份信息
+* 服务器端的产生Session ID
+* 服务器端和客户端存储Session ID
+* 从HTTP Header中提取Session ID
+* 根据Session ID从服务器端的Hash中获取请求者身份信息
 
 ## 使用Express和Redis对Session管理的实现
 
