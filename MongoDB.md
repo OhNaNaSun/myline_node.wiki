@@ -1,4 +1,8 @@
 启动： ./mongod --dbpath ../blog/
+
+命令行：mongo
+
+https://cnodejs.org/topic/50285cc1f767cc9a512a2014
 [MongoDB的CRUD操作](http://www.cnblogs.com/duke2016/p/5746421.html)
 
 [阮一峰_MongoDB的应用](http://javascript.ruanyifeng.com/nodejs/mongodb.html)
