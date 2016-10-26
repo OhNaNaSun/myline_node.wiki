@@ -1,1 +1,1 @@
-f
+[api](http://nodeapi.ucdok.com/#/api/crypto.html)
