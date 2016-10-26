@@ -2,7 +2,7 @@
 ## cookie 和 session：
 [alsotang的node教程:cookie 和 session](http://wiki.jikexueyuan.com/project/node-lessons/cookie-session.html)
 >cookie 虽然很方便，但是使用 cookie 有一个很大的弊端，cookie 中的所有数据在客户端就可以被修改，数据非常容易被伪造，那么一些重要的数据就不能存放在 cookie 中了，而且如果 cookie 中数据字段太多会影响传输效率。为了解决这些问题，就产生了 session，session 中的数据是保留在服务器端的。
-session 的运作通过一个 session_id 来进行。**session_id 通常是存放在客户端的 cookie 中**，比如在 express 中，默认是 connect.sid 这个字段，当请求到来时，服务端检查 cookie 中保存的 session_id 并通过这个 session_id 与服务器端的 session data 关联起来，进行数据的保存和修改。
+session 的运作通过一个 session_id 来进行。**session_id 通常是存放在客户端的 cookie 中,(这是一个httponly的cookie)**，比如在 express 中，默认是 connect.sid 这个字段，当请求到来时，服务端检查 cookie 中保存的 session_id 并通过这个 session_id 与服务器端的 session data 关联起来，进行数据的保存和修改。
 
 ## 几个问题
 详细：[Node.js：cookie和session在Express中应用](http://kirochen.com/2015/07/09/about-cookie-session/)
